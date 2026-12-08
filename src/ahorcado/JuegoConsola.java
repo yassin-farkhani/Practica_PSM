@@ -1,33 +1,44 @@
 package ahorcado;
 
+import java.io.Console;
+import java.nio.charset.Charset;
 import java.util.Scanner;
 
 public class JuegoConsola {
 
-    private final Scanner entrada = new Scanner(System.in);
+    private final Scanner entrada = crearEntrada();
     private final Diccionario diccionario = new Diccionario();
+    private final DibujoAhorcado dibujo = new DibujoAhorcado();
+
+    private static Scanner crearEntrada() {
+        Console consola = System.console();
+        Charset codificacion = consola != null ? consola.charset() : Charset.defaultCharset();
+        return new Scanner(System.in, codificacion);
+    }
 
     public void jugar() {
-        PalabraOculta palabra = new PalabraOculta(diccionario.palabraAleatoria());
+        Partida partida = new Partida(diccionario.palabraAleatoria());
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
-        while (!palabra.estaCompleta()) {
-            mostrarEstado(palabra);
+        while (!partida.palabraCompleta() && partida.quedanIntentos()) {
+            mostrarEstado(partida);
             char letra = leerLetra();
-            if (palabra.intentarLetra(letra)) {
+            if (partida.jugarLetra(letra)) {
                 System.out.println("Bien: la letra " + letra + " está en la palabra.");
             } else {
                 System.out.println("La letra " + letra + " no está en la palabra.");
             }
         }
 
-        System.out.println();
-        System.out.println("Palabra completa: " + palabra.getPalabra());
+        mostrarEstado(partida);
+        System.out.println("Fin de la partida. La palabra era: " + partida.getPalabraSecreta());
     }
 
-    private void mostrarEstado(PalabraOculta palabra) {
+    private void mostrarEstado(Partida partida) {
         System.out.println();
-        System.out.println("Palabra: " + palabra.mostrar());
+        System.out.println(dibujo.dibujar(partida.getFallos()));
+        System.out.println("Palabra: " + partida.getPalabraMostrada());
+        System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
     }
 
     private char leerLetra() {
