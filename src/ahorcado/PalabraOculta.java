@@ -23,6 +23,27 @@ public class PalabraOculta {
         return resultado.toString().trim();
     }
 
+    public boolean intentarLetra(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < palabra.length(); i++) {
+            if (palabra.charAt(i) == mayuscula) {
+                descubiertas[i] = mayuscula;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
+    public boolean estaCompleta() {
+        for (char letra : descubiertas) {
+            if (letra == OCULTA) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public String getPalabra() {
         return palabra;
     }
