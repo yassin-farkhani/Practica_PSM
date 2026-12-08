@@ -20,7 +20,7 @@ public class JuegoConsola {
         Partida partida = new Partida(diccionario.palabraAleatoria());
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
-        while (!partida.palabraCompleta() && partida.quedanIntentos()) {
+        while (!partida.haTerminado()) {
             mostrarEstado(partida);
             char letra = leerLetra();
             if (partida.jugarLetra(letra)) {
@@ -31,7 +31,18 @@ public class JuegoConsola {
         }
 
         mostrarEstado(partida);
-        System.out.println("Fin de la partida. La palabra era: " + partida.getPalabraSecreta());
+        mostrarResultado(partida);
+    }
+
+    private void mostrarResultado(Partida partida) {
+        System.out.println();
+        if (partida.haGanado()) {
+            System.out.println("¡HAS GANADO! Has adivinado la palabra " + partida.getPalabraSecreta()
+                    + " con " + partida.getFallos() + " fallo(s).");
+        } else {
+            System.out.println("HAS PERDIDO. Has agotado los " + Partida.MAX_FALLOS
+                    + " intentos. La palabra era " + partida.getPalabraSecreta() + ".");
+        }
     }
 
     private void mostrarEstado(Partida partida) {

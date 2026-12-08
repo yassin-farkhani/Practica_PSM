@@ -20,12 +20,16 @@ public class Partida {
         return acierto;
     }
 
-    public boolean quedanIntentos() {
-        return fallos < MAX_FALLOS;
+    public boolean haGanado() {
+        return palabra.estaCompleta();
     }
 
-    public boolean palabraCompleta() {
-        return palabra.estaCompleta();
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
+    public boolean haTerminado() {
+        return haGanado() || haPerdido();
     }
 
     public int getFallos() {
