@@ -48,6 +48,6 @@ Criterio: código Java de producción, sin líneas en blanco, comentarios ni lí
 | Dato | Valor |
 |---|---|
 | Etiqueta | v1.0 |
-| Commit | ___ |
-| Fecha de publicación | ___ |
-| Enlace | ___ |
+| Commit | f1f7220 |
+| Fecha de publicación | 9 de diciembre de 2026 |
+| Enlace | https://github.com/ysssssn/Practica_PSM/releases/tag/v1.0 |
