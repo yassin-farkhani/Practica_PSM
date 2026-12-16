@@ -1,10 +1,15 @@
 package ahorcado;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 public class Partida {
 
     public static final int MAX_FALLOS = 6;
 
     private final PalabraOculta palabra;
+    private final Set<Character> letrasUsadas = new LinkedHashSet<>();
     private int fallos;
 
     public Partida(String palabraSecreta) {
@@ -12,12 +17,22 @@ public class Partida {
         this.fallos = 0;
     }
 
-    public boolean jugarLetra(char letra) {
-        boolean acierto = palabra.intentarLetra(letra);
-        if (!acierto) {
-            fallos++;
+    public ResultadoJugada jugarLetra(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        if (!letrasUsadas.add(mayuscula)) {
+            return ResultadoJugada.REPETIDA;
         }
-        return acierto;
+        if (palabra.intentarLetra(mayuscula)) {
+            return ResultadoJugada.ACIERTO;
+        }
+        fallos++;
+        return ResultadoJugada.FALLO;
+    }
+
+    public String getLetrasUsadas() {
+        return letrasUsadas.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining(" "));
     }
 
     public boolean haGanado() {
