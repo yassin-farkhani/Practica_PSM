@@ -17,9 +17,54 @@ public class JuegoConsola {
     }
 
     public void jugar() {
-        Partida partida = new Partida(diccionario.palabraAleatoria());
         System.out.println("=== JUEGO DEL AHORCADO ===");
+        System.out.println();
+        if (leerModo() == 1) {
+            jugarUnJugador();
+        } else {
+            jugarDosJugadores();
+        }
+    }
 
+    private int leerModo() {
+        while (true) {
+            System.out.println("1. Un jugador contra el sistema");
+            System.out.println("2. Dos jugadores (al mejor de cinco)");
+            String texto = leerLinea("Elige un modo: ").trim();
+            if (texto.equals("1") || texto.equals("2")) {
+                return Integer.parseInt(texto);
+            }
+            System.out.println("Opción no válida. Escribe 1 o 2.");
+            System.out.println();
+        }
+    }
+
+    private void jugarUnJugador() {
+        Partida partida = new Partida(diccionario.palabraAleatoria());
+        jugarPartida(partida);
+        mostrarResultado(partida);
+    }
+
+    private void jugarDosJugadores() {
+        Jugador primero = new Jugador(leerNombre(1));
+        Jugador segundo = new Jugador(leerNombre(2));
+        Competicion competicion = new Competicion(primero, segundo);
+
+        while (!competicion.haTerminado()) {
+            System.out.println("--- Partida " + (competicion.getPartidasJugadas() + 1)
+                    + " de " + Competicion.PARTIDAS_MAXIMAS + " ---");
+            System.out.println(competicion.getProponente().getNombre() + " propone la palabra y "
+                    + competicion.getAdivinador().getNombre() + " la adivina.");
+            System.out.println();
+            Partida partida = new Partida(leerPalabraSecreta(competicion.getProponente()));
+            jugarPartida(partida);
+            mostrarResultado(partida);
+            System.out.println();
+            competicion.registrarPartida();
+        }
+    }
+
+    private void jugarPartida(Partida partida) {
         while (!partida.haTerminado()) {
             mostrarEstado(partida);
             char letra = leerLetra();
@@ -30,10 +75,9 @@ public class JuegoConsola {
                 case REPETIDA -> System.out.println("Ya habías introducido la letra " + letra
                         + ". No cuenta como intento.");
             }
+            System.out.println();
         }
-
         mostrarEstado(partida);
-        mostrarResultado(partida);
     }
 
     private void mostrarResultado(Partida partida) {
@@ -48,21 +92,66 @@ public class JuegoConsola {
     }
 
     private void mostrarEstado(Partida partida) {
-        System.out.println();
         System.out.println(dibujo.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraMostrada());
         System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
         System.out.println("Letras usadas: " + partida.getLetrasUsadas());
     }
 
+    private String leerNombre(int numero) {
+        while (true) {
+            String nombre = leerLinea("Nombre del jugador " + numero + ": ").trim();
+            if (!nombre.isEmpty()) {
+                return nombre;
+            }
+            System.out.println("El nombre no puede estar vacío.");
+            System.out.println();
+        }
+    }
+
+    private String leerPalabraSecreta(Jugador proponente) {
+        while (true) {
+            String palabra = leerOculto(proponente.getNombre()
+                    + ", escribe la palabra secreta (no se mostrará): ").trim().toUpperCase();
+            if (esPalabraValida(palabra)) {
+                return palabra;
+            }
+            System.out.println("Palabra no válida. Usa al menos 3 letras (A-Z o Ñ), sin tildes ni espacios.");
+            System.out.println();
+        }
+    }
+
+    private String leerOculto(String mensaje) {
+        Console consola = System.console();
+        if (consola != null) {
+            char[] caracteres = consola.readPassword(mensaje);
+            System.out.println();
+            return caracteres == null ? "" : new String(caracteres);
+        }
+        String texto = leerLinea(mensaje);
+        System.out.println("\n".repeat(50));
+        return texto;
+    }
+
+    private String leerLinea(String mensaje) {
+        System.out.print(mensaje);
+        String texto = entrada.nextLine();
+        System.out.println();
+        return texto;
+    }
+
+    private boolean esPalabraValida(String palabra) {
+        return palabra.matches("[A-ZÑ]{3,}");
+    }
+
     private char leerLetra() {
         while (true) {
-            System.out.print("Introduce una letra: ");
-            String texto = entrada.nextLine().trim().toUpperCase();
+            String texto = leerLinea("Introduce una letra: ").trim().toUpperCase();
             if (esLetraValida(texto)) {
                 return texto.charAt(0);
             }
             System.out.println("Entrada no válida. Escribe una sola letra (A-Z o Ñ).");
+            System.out.println();
         }
     }
 
