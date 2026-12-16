@@ -23,10 +23,12 @@ public class JuegoConsola {
         while (!partida.haTerminado()) {
             mostrarEstado(partida);
             char letra = leerLetra();
-            if (partida.jugarLetra(letra)) {
-                System.out.println("Bien: la letra " + letra + " está en la palabra.");
-            } else {
-                System.out.println("La letra " + letra + " no está en la palabra.");
+            ResultadoJugada resultado = partida.jugarLetra(letra);
+            switch (resultado) {
+                case ACIERTO -> System.out.println("Bien: la letra " + letra + " está en la palabra.");
+                case FALLO -> System.out.println("La letra " + letra + " no está en la palabra.");
+                case REPETIDA -> System.out.println("Ya habías introducido la letra " + letra
+                        + ". No cuenta como intento.");
             }
         }
 
@@ -50,6 +52,7 @@ public class JuegoConsola {
         System.out.println(dibujo.dibujar(partida.getFallos()));
         System.out.println("Palabra: " + partida.getPalabraMostrada());
         System.out.println("Fallos: " + partida.getFallos() + "/" + Partida.MAX_FALLOS);
+        System.out.println("Letras usadas: " + partida.getLetrasUsadas());
     }
 
     private char leerLetra() {
