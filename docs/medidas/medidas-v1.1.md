@@ -52,9 +52,7 @@ Media: 266 LOC / 45 métodos = 5,9 LOC por método (umbral ≤ 20).
 
 ## Release
 
-| Dato | Valor |
-|---|---|
 | Etiqueta | v1.1 |
-| Commit | ___ |
-| Fecha de publicación | ___ |
-| Enlace | ___ |
+| Commit | 09e2ba2 |
+| Fecha de publicación | 17 de diciembre de 2026 |
+| Enlace | https://github.com/yassin-farkhani/Practica_PSM/releases/tag/v1.1 |
