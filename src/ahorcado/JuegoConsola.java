@@ -69,7 +69,7 @@ public class JuegoConsola {
 
     private void mostrarGanador(Competicion competicion) {
         Jugador ganador = competicion.getGanador();
-        System.out.println("=== FIN DE LA COMPETICIÓN ===");
+        System.out.println("=== Fin de la competición ===");
         System.out.println("Partidas jugadas: " + competicion.getPartidasJugadas());
         System.out.println("Marcador final: " + competicion.getMarcador());
         System.out.println("¡" + ganador.getNombre() + " gana la competición con "
