@@ -45,7 +45,7 @@ public class JuegoConsola {
         mostrarResultado(partida);
     }
 
-    private void jugarDosJugadores() {
+        private void jugarDosJugadores() {
         Jugador primero = new Jugador(leerNombre(1));
         Jugador segundo = new Jugador(leerNombre(2));
         Competicion competicion = new Competicion(primero, segundo);
@@ -59,9 +59,21 @@ public class JuegoConsola {
             Partida partida = new Partida(leerPalabraSecreta(competicion.getProponente()));
             jugarPartida(partida);
             mostrarResultado(partida);
+            Jugador ganadorPartida = competicion.registrarPartida(partida.haGanado());
+            System.out.println("Punto para " + ganadorPartida.getNombre() + ".");
+            System.out.println("Marcador: " + competicion.getMarcador());
             System.out.println();
-            competicion.registrarPartida();
         }
+        mostrarGanador(competicion);
+    }
+
+    private void mostrarGanador(Competicion competicion) {
+        Jugador ganador = competicion.getGanador();
+        System.out.println("=== FIN DE LA COMPETICIÓN ===");
+        System.out.println("Partidas jugadas: " + competicion.getPartidasJugadas());
+        System.out.println("Marcador final: " + competicion.getMarcador());
+        System.out.println("¡" + ganador.getNombre() + " gana la competición con "
+                + ganador.getVictorias() + " victorias!");
     }
 
     private void jugarPartida(Partida partida) {
