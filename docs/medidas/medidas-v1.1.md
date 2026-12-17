@@ -52,6 +52,8 @@ Media: 266 LOC / 45 métodos = 5,9 LOC por método (umbral ≤ 20).
 
 ## Release
 
+| Dato | Valor |
+|---|---|
 | Etiqueta | v1.1 |
 | Commit | 09e2ba2 |
 | Fecha de publicación | 17 de diciembre de 2026 |
