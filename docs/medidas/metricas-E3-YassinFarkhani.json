@@ -1,0 +1,257 @@
+{
+  "schema_version": "PSM-CMEPPS-2026-E3",
+  "project_metadata": {
+    "student_id": "yassin.farkhani@alu.uhu.es",
+    "repository_url": "https://github.com/yassin-farkhani/Practica_PSM",
+    "loc_counting_criterion": "LOC físicas de código Java de producción (src/ahorcado) contadas con el LOC Counter de Process Dashboard: sin líneas en blanco, comentarios ni líneas que solo contienen llaves. Mismo criterio en v1.0 y v1.1; la documentación (.md, .pdf, .zip, .gitignore) no se cuenta."
+  },
+  "metric_mapping_from_e1": [
+    {
+      "e1_original_name": "Esfuerzo estimado y real, error firmado (estimado)",
+      "canonical_metric_id": "PLAN_EFFORT_ESTIMATED",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Esfuerzo estimado y real, error firmado (real)",
+      "canonical_metric_id": "PLAN_EFFORT_ACTUAL",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Esfuerzo estimado y real, error firmado (error firmado)",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_SIGNED",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "Esfuerzo estimado y real, error firmado (valor absoluto usado en los umbrales)",
+      "canonical_metric_id": "PERF_ESTIMATION_ERROR_ABS",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "Minutos y porcentaje por fase",
+      "canonical_metric_id": "RES_EFFORT_BY_PHASE",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Productividad (LOC/hora)",
+      "canonical_metric_id": "PERF_PRODUCTIVITY_LOC_H",
+      "unit": "loc_per_hour"
+    },
+    {
+      "e1_original_name": "Defectos por fase de introducción",
+      "canonical_metric_id": "QUAL_DEFECTS_INJECTED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Defectos por fase de eliminación",
+      "canonical_metric_id": "QUAL_DEFECTS_REMOVED_PHASE",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Porcentaje de tiempo en fallos",
+      "canonical_metric_id": "QUAL_FAILURE_COQ_PCT",
+      "unit": "percentage"
+    },
+    {
+      "e1_original_name": "Porcentaje de tiempo en fallos (medida base: tiempo de corrección del Defect Log)",
+      "canonical_metric_id": "RES_DEFECT_FIX_EFFORT",
+      "unit": "minutes"
+    },
+    {
+      "e1_original_name": "Defectos de regresión",
+      "canonical_metric_id": "QUAL_REGRESSION_DEFECTS",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "LOC por versión",
+      "canonical_metric_id": "SIZE_LOC_TOTAL",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "LOC añadidas y modificadas",
+      "canonical_metric_id": "SIZE_LOC_DELTA",
+      "unit": "loc"
+    },
+    {
+      "e1_original_name": "Número de clases",
+      "canonical_metric_id": "SIZE_CLASSES_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Número de métodos",
+      "canonical_metric_id": "SIZE_METHODS_COUNT",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Unidades comprometidas",
+      "canonical_metric_id": "PLAN_ISSUES_COMMITTED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Unidades completadas",
+      "canonical_metric_id": "PLAN_ISSUES_COMPLETED",
+      "unit": "count"
+    },
+    {
+      "e1_original_name": "Cycle time de cada unidad",
+      "canonical_metric_id": "PLAN_UNIT_CYCLE_TIME",
+      "unit": "hours"
+    },
+    {
+      "e1_original_name": "Releases: fecha, etiqueta, commit y enlace",
+      "canonical_metric_id": "TECH_RELEASE_INFO",
+      "unit": "metadata"
+    }
+  ],
+  "increments": {
+    "v1.0": {
+      "release_tag": "v1.0",
+      "release_url": "https://github.com/yassin-farkhani/Practica_PSM/releases/tag/v1.0",
+      "release_date": "2026-12-09T10:30:54Z",
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 510,
+        "PLAN_EFFORT_ACTUAL": 106,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_UNIT_CYCLE_TIME": 0.17,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 18,
+          "design": 17,
+          "code": 47,
+          "compile": null,
+          "test": 7,
+          "postmortem": 17
+        },
+        "RES_DEFECT_FIX_EFFORT": 3.2,
+        "SIZE_LOC_TOTAL": 132,
+        "SIZE_LOC_DELTA": 132,
+        "SIZE_CLASSES_COUNT": 6,
+        "SIZE_METHODS_COUNT": 21,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 2,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 1,
+          "compile": 0,
+          "test": 1
+        },
+        "QUAL_FAILURE_COQ_PCT": 3.0,
+        "QUAL_REGRESSION_DEFECTS": null,
+        "PERF_PRODUCTIVITY_LOC_H": 74.7,
+        "PERF_ESTIMATION_ERROR_SIGNED": -79.2,
+        "PERF_ESTIMATION_ERROR_ABS": 79.2,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.0",
+          "date": "2026-12-09T10:30:54Z",
+          "commit": "f1f7220",
+          "url": "https://github.com/yassin-farkhani/Practica_PSM/releases/tag/v1.0"
+        }
+      },
+      "custom_metrics": {
+        "cycle_time_by_issue_hours": {
+          "#2": 0.21,
+          "#3": 0.09,
+          "#4": 0.22,
+          "#5": 0.14
+        },
+        "effort_by_phase_pct": {
+          "planning": 17.0,
+          "design": 16.0,
+          "code": 44.3,
+          "compile": null,
+          "test": 6.6,
+          "postmortem": 16.0
+        },
+        "size_estimated_loc": 250,
+        "size_estimation_error_signed_pct": -47.2,
+        "defect_density_def_per_kloc": 15.2,
+        "commitment_fulfillment_pct": 100.0,
+        "notes": "compile = null: la compilación se hizo sin cambiar de fase y su tiempo quedó incluido en code (limitación documentada en el informe intermedio). QUAL_REGRESSION_DEFECTS = null: v1.0 es la primera versión y no hay versión anterior que pueda sufrir regresiones. PLAN_UNIT_CYCLE_TIME es la mediana de los cuatro cycle times calculada con los minutos sin redondear (12,4; 5,3; 13,1 y 8,3 min): (8,3 + 12,4) / 2 = 10,35 min = 0,17 h. Se usa la mediana en ambas versiones."
+      }
+    },
+    "v1.1": {
+      "release_tag": "v1.1",
+      "release_url": "https://github.com/yassin-farkhani/Practica_PSM/releases/tag/v1.1",
+      "release_date": "2026-12-17T11:21:00Z",
+      "measurements": {
+        "PLAN_EFFORT_ESTIMATED": 115,
+        "PLAN_EFFORT_ACTUAL": 73,
+        "PLAN_ISSUES_COMMITTED": 4,
+        "PLAN_ISSUES_COMPLETED": 4,
+        "PLAN_UNIT_CYCLE_TIME": 0.18,
+        "RES_EFFORT_BY_PHASE": {
+          "planning": 10,
+          "design": 13,
+          "code": 24,
+          "compile": 1,
+          "test": 20,
+          "postmortem": 5
+        },
+        "RES_DEFECT_FIX_EFFORT": 1.7,
+        "SIZE_LOC_TOTAL": 266,
+        "SIZE_LOC_DELTA": 147,
+        "SIZE_CLASSES_COUNT": 9,
+        "SIZE_METHODS_COUNT": 45,
+        "QUAL_DEFECTS_INJECTED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 1,
+          "compile": 0,
+          "test": 0
+        },
+        "QUAL_DEFECTS_REMOVED_PHASE": {
+          "planning": 0,
+          "design": 0,
+          "code": 0,
+          "compile": 0,
+          "test": 1
+        },
+        "QUAL_FAILURE_COQ_PCT": 2.3,
+        "QUAL_REGRESSION_DEFECTS": 0,
+        "PERF_PRODUCTIVITY_LOC_H": 120.8,
+        "PERF_ESTIMATION_ERROR_SIGNED": -36.5,
+        "PERF_ESTIMATION_ERROR_ABS": 36.5,
+        "TECH_RELEASE_INFO": {
+          "tag": "v1.1",
+          "date": "2026-12-17T11:21:00Z",
+          "commit": "09e2ba2",
+          "url": "https://github.com/yassin-farkhani/Practica_PSM/releases/tag/v1.1"
+        }
+      },
+      "custom_metrics": {
+        "cycle_time_by_issue_hours": {
+          "#6": 0.18,
+          "#7": 0.29,
+          "#8": null,
+          "#9": 0.15
+        },
+        "effort_by_phase_pct": {
+          "planning": 13.7,
+          "design": 17.8,
+          "code": 32.9,
+          "compile": 1.4,
+          "test": 27.4,
+          "postmortem": 6.8
+        },
+        "size_base_loc": 132,
+        "size_added_loc": 138,
+        "size_modified_loc": 9,
+        "size_deleted_loc": 4,
+        "size_estimated_loc": 120,
+        "size_estimation_error_signed_pct": 22.5,
+        "defect_density_def_per_kloc": 6.8,
+        "commitment_fulfillment_pct": 100.0,
+        "regression_tests_passed": 9,
+        "regression_tests_failed": 0,
+        "notes": "El día 16/12 la compilación y las pruebas de #8 y #6 se registraron dentro de la fase code (una sola entrada de 20 min); el día 17/12 sí se separaron compile y test. Cycle time: #8 no se movió a In progress (pasó de Todo a Done al fusionar su PR), por lo que no tiene inicio válido y queda en null; PLAN_UNIT_CYCLE_TIME es la mediana de #6, #7 y #9. El cierre de #7 es el merge de la PR #19; la corrección posterior de su defecto (PR #20, 2026-12-17T10:34Z, anterior a la release) no se incluye. La hora de la release v1.1 se conoce al minuto (segundos a 00). Todas las horas del JSON están en UTC (Z).",
+        "hypothesis_threshold_abs_error_pct": 25.0,
+        "hypothesis_confirmed": false
+      }
+    }
+  }
+}
